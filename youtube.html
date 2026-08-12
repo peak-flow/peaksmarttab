@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartTabs — YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="youtube.css">
+</head>
+<body>
+  <header class="yt-header">
+    <div class="yt-title-row">
+      <button id="back-btn" class="btn-icon" title="Back">&larr;</button>
+      <h1>YouTube Tabs</h1>
+      <span id="tab-count" class="yt-count">0 tabs</span>
+    </div>
+    <div class="yt-actions">
+      <button id="btn-analyze" class="btn primary">Analyze Topics</button>
+      <button id="btn-close-all" class="btn danger" style="display:none;">Close All YouTube</button>
+    </div>
+  </header>
+
+  <div id="status" class="status hidden"></div>
+  <div id="content" class="yt-content"></div>
+
+  <script type="module" src="youtube.js"></script>
+</body>
+</html>

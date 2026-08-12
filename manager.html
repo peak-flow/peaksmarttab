@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartTabs Manager</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header class="manager-header">
+    <h1>SmartTabs</h1>
+    <div class="header-actions">
+      <input type="search" id="search" placeholder="Search tabs...">
+      <select id="filter-category">
+        <option value="">All Categories</option>
+        <option value="Research">Research</option>
+        <option value="Work">Work</option>
+        <option value="Social Media">Social Media</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="News">News</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Reference">Reference</option>
+        <option value="Other">Other</option>
+      </select>
+      <button id="btn-analyze" class="btn primary">Analyze All Tabs</button>
+      <button id="btn-dupes" class="btn">Dupes</button>
+      <button id="btn-close-selected" class="btn" disabled>Close Selected</button>
+      <button id="btn-youtube" class="btn">&#9654; YouTube</button>
+      <button id="btn-settings" class="btn">&#9881; Settings</button>
+    </div>
+  </header>
+
+  <div id="summary" class="summary hidden"></div>
+  <div id="status" class="status hidden"></div>
+  <div id="windows-list" class="windows-list"></div>
+
+  <script type="module" src="manager.js"></script>
+</body>
+</html>

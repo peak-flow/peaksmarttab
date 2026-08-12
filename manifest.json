@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "SmartTabs",
+  "short_name": "SmartTabs",
+  "version": "0.1.0",
+  "description": "AI-powered tab manager — categorize tabs, spot doom scrolling, stay focused",
+  "author": "david abraham",
+  "permissions": ["tabs", "storage", "favicon"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://192.168.77.1:1234/*",
+    "http://localhost:1234/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SmartTabs",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "options_page": "settings.html",
+  "commands": {
+    "open-manager": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Open SmartTabs manager"
+    }
+  }
+}

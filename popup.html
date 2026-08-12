@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="toolbar">
+    <button id="btn-manager" title="Open full manager">Manager</button>
+    <button id="btn-youtube" title="Open YouTube tab manager">YouTube</button>
+    <button id="btn-analyze" class="primary" title="Analyze tabs with AI">Analyze</button>
+    <button id="btn-dupes" title="Close duplicate tabs">Dupes</button>
+    <button id="btn-close-selected" title="Close selected tabs" disabled>Close Selected</button>
+    <button id="btn-extensions" title="Open extensions page">Extensions</button>
+    <button id="btn-settings" title="Open extension settings">&#9881; Settings</button>
+  </div>
+  <div id="status" class="status hidden"></div>
+  <div id="tab-list" class="tab-list"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

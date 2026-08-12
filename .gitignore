@@ -1,0 +1,12 @@
+# Secrets — never commit API keys
+.env
+*.env
+
+# OS / IDE
+.DS_Store
+.idea/
+
+# Personal data & local working files
+test/onetab-data.json
+prompt-exports/
+ai-checkpoint-*.md

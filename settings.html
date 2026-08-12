@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartTabs Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <button id="back-btn" class="btn-icon" title="Back to popup">&larr;</button>
+      <h1>SmartTabs</h1>
+    </header>
+
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="settings">Settings</button>
+      <button class="tab-btn" data-tab="rules">Rules</button>
+      <button class="tab-btn" data-tab="logs">Logs</button>
+    </nav>
+
+    <!-- Settings Tab -->
+    <div class="tab-panel active" id="panel-settings">
+      <section>
+        <h2>AI Provider</h2>
+        <div class="field">
+          <label for="provider">Active Provider</label>
+          <select id="provider">
+            <option value="gemini">Gemini 2.0 Flash</option>
+            <option value="lmstudio">LM Studio (Local)</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="gemini-section">
+        <h2>Gemini Configuration</h2>
+        <div class="field">
+          <label for="gemini-key">API Key</label>
+          <input type="password" id="gemini-key" placeholder="AIzaSy...">
+          <small><a href="https://aistudio.google.com/apikey" target="_blank">Get a free API key</a></small>
+        </div>
+        <button id="test-gemini" class="btn">Test Connection</button>
+        <span id="gemini-status" class="test-status"></span>
+      </section>
+
+      <section id="lmstudio-section">
+        <h2>LM Studio Configuration</h2>
+        <div class="field">
+          <label for="lm-endpoint">Endpoint URL</label>
+          <input type="text" id="lm-endpoint" placeholder="http://192.168.77.1:1234">
+        </div>
+        <div class="field">
+          <label for="lm-model">Model</label>
+          <select id="lm-model"><option value="">Default</option></select>
+          <button id="fetch-models" class="btn-small">Fetch Models</button>
+        </div>
+        <button id="test-lm" class="btn">Test Connection</button>
+        <span id="lm-status" class="test-status"></span>
+      </section>
+
+      <div class="actions">
+        <button id="save" class="btn primary">Save Settings</button>
+        <span id="save-status" class="test-status"></span>
+      </div>
+
+      <section id="youtube-api-section">
+        <h2>YouTube Data API</h2>
+        <div class="field">
+          <label for="youtube-key">API Key</label>
+          <input type="password" id="youtube-key" placeholder="AIzaSy...">
+          <small><a href="https://console.cloud.google.com/apis/credentials" target="_blank">Get a key</a> (enable YouTube Data API v3)</small>
+        </div>
+        <button id="test-youtube" class="btn">Test Connection</button>
+        <span id="youtube-status" class="test-status"></span>
+      </section>
+
+      <section style="margin-top: 32px; border-top: 1px solid #45475a; padding-top: 24px; background: none;">
+        <h2>Advanced</h2>
+        <div id="cache-stats" style="font-size: 12px; color: #6c7086; margin-bottom: 12px;">Loading cache stats...</div>
+        <div class="field" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">AI Analysis Cache</div>
+            <div style="font-size: 11px; color: #6c7086;">Cached tab categorizations (30-day TTL).</div>
+          </div>
+          <button id="clear-cache" class="btn btn-danger">Clear</button>
+        </div>
+        <span id="cache-status" class="test-status"></span>
+        <div class="field" style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">YouTube Metadata Cache</div>
+            <div style="font-size: 11px; color: #6c7086;">Cached channel names, descriptions (30-day TTL).</div>
+          </div>
+          <button id="clear-yt-cache" class="btn btn-danger">Clear</button>
+        </div>
+        <span id="yt-cache-status" class="test-status"></span>
+      </section>
+    </div>
+
+    <!-- Rules Tab -->
+    <div class="tab-panel" id="panel-rules">
+      <section>
+        <h2>Custom Categories</h2>
+        <p class="field-help">Custom categories are included in the AI prompt alongside the built-in ones.</p>
+        <div id="categories-list"></div>
+        <div id="category-editor" style="margin-top:12px;"></div>
+        <button id="add-category-btn" class="btn-small" style="margin-top:8px;">Add Category</button>
+      </section>
+
+      <section>
+        <h2>Domain Rules</h2>
+        <p class="field-help">Domain patterns matched before AI analysis. Most specific subdomain wins.</p>
+        <div id="rules-list"></div>
+        <div id="rule-editor" style="margin-top:12px;"></div>
+        <button id="add-rule-btn" class="btn-small" style="margin-top:8px;">Add Rule</button>
+      </section>
+
+      <section>
+        <h2>User Overrides</h2>
+        <p class="field-help">Per-URL corrections from result cards. Highest priority.</p>
+        <div id="overrides-list"></div>
+        <button id="clear-overrides-btn" class="btn-small btn-danger" style="margin-top:8px;">Clear All Overrides</button>
+      </section>
+    </div>
+
+    <!-- Logs Tab -->
+    <div class="tab-panel" id="panel-logs">
+      <div class="logs-toolbar">
+        <span id="log-count" class="log-count">0 entries</span>
+        <button id="refresh-logs" class="btn-small">Refresh</button>
+        <button id="clear-logs" class="btn-small btn-danger">Clear</button>
+      </div>
+      <div id="logs-list" class="logs-list">
+        <p class="empty-state">No API calls logged yet. Run an analysis to see logs here.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
